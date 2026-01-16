@@ -1,0 +1,196 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #f5f7fa;
+    /* Light White/Gray Background */
+    overflow: hidden;
+    color: #333;
+    /* Dark Text */
+}
+
+/* Dynamic Background - White/Pastel Theme */
+.background {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    z-index: -1;
+    overflow: hidden;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+}
+
+.shape {
+    position: absolute;
+    filter: blur(60px);
+    opacity: 0.8;
+    animation: float 10s infinite alternate;
+}
+
+.shape-1 {
+    width: 400px;
+    height: 400px;
+    background: #a18cd1;
+    /* Soft Purple */
+    top: -100px;
+    left: -100px;
+    border-radius: 50%;
+}
+
+.shape-2 {
+    width: 350px;
+    height: 350px;
+    background: #fbc2eb;
+    /* Soft Pink */
+    bottom: -80px;
+    right: -80px;
+    border-radius: 50%;
+    animation-delay: -3s;
+}
+
+.shape-3 {
+    width: 250px;
+    height: 250px;
+    background: #8fd3f4;
+    /* Soft Blue */
+    top: 30%;
+    right: 20%;
+    border-radius: 50%;
+    animation-delay: -6s;
+}
+
+@keyframes float {
+    0% {
+        transform: translate(0, 0);
+    }
+
+    100% {
+        transform: translate(30px, 30px);
+    }
+}
+
+/* Glassmorphism Card */
+.container {
+    padding: 20px;
+    perspective: 1000px;
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.6);
+    /* High opacity white */
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 20px;
+    padding: 40px;
+    text-align: center;
+    color: #333;
+    width: 100%;
+    max-width: 400px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+    /* Subtle shadow for lightness */
+}
+
+h1 {
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: #2c3e50;
+    text-shadow: none;
+}
+
+p {
+    font-size: 14px;
+    margin-bottom: 30px;
+    color: #555;
+    font-weight: 500;
+}
+
+/* Input Styling */
+.input-group {
+    margin-bottom: 20px;
+}
+
+input {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.8);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    color: #333;
+    font-size: 16px;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+input::placeholder {
+    color: #999;
+}
+
+input:focus {
+    background: #fff;
+    border-color: #a18cd1;
+    box-shadow: 0 0 10px rgba(161, 140, 209, 0.3);
+}
+
+/* Button Styling */
+button {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(to right, #a18cd1, #fbc2eb);
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(161, 140, 209, 0.4);
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(161, 140, 209, 0.6);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+/* Result Styling */
+.result {
+    margin-top: 30px;
+    font-size: 18px;
+    font-weight: 600;
+    min-height: 27px;
+    opacity: 0;
+    transition: all 0.5s ease;
+}
+
+.result.show {
+    opacity: 1;
+}
+
+.result.leap {
+    color: #4CAF50;
+    /* Green for success */
+}
+
+.result.not-leap {
+    color: #E53935;
+    /* Red for false */
+    opacity: 1;
+}
+
+.result.error {
+    color: #FFA000;
+}

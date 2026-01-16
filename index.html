@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leap Year Checker</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+    
+    <div class="container">
+        <div class="card">
+            <h1>Leap Year Checker</h1>
+            <p>Enter a year to find out if it's a leap year!</p>
+            
+            <div class="input-group">
+                <input type="number" id="yearInput" placeholder="Enter Year (e.g., 2024)" autocomplete="off">
+            </div>
+            
+            <button onclick="checkLeapYear()">Check Year</button>
+            
+            <div id="result" class="result"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
